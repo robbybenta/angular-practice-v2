@@ -1,0 +1,17 @@
+<div class="demo-card">
+  <h3>Demo Lifecycle di Real Project (ID: {{ userId || '...' }})</h3>
+  
+  <p>Waktu berjalan di background: <strong>{{ secondsElapsed() }}</strong> detik.</p>
+
+  <div *ngIf="loading()" class="loading">
+    ⬇️ Sedang memuat data user dari server...
+  </div>
+  
+  <div *ngIf="!loading() && userData()">
+    <p>✅ <b>Nama:</b> {{ userData().name }}</p>
+    <p>✅ <b>Jabatan:</b> {{ userData().role }}</p>
+  </div>
+  
+  <hr />
+  <p style="font-size: 12px; color: #555;"><i>*Buka console browser (Inspect -> Console) untuk melihat urutan panggilannya.</i></p>
+</div>
